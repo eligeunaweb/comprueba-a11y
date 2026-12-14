@@ -9,7 +9,7 @@
   "comprobacion.img-alt.explicacion": "Quien usa un lector de pantalla no sabrá qué muestra la imagen; algunos lectores leen en su lugar el nombre del archivo.",
   "comprobacion.img-alt.correccion": "Añade un atributo alt que diga lo que transmite la imagen, o alt=\"\" si es solo decorativa.",
 
-  "comprobacion.campo-etiqueta.titulo": "El campo de formulario {campo} no tiene etiqueta.",
+  "comprobacion.campo-etiqueta.titulo": "El campo de formulario «{campo}» no tiene etiqueta.",
   "comprobacion.campo-etiqueta.explicacion": "El lector de pantalla anunciará el campo sin decir qué dato se pide, y al pulsar sobre el texto no se activará el campo.",
   "comprobacion.campo-etiqueta.correccion": "Asocia una <label for=\"id\"> al campo o envuélvelo en una <label>. Si no puede haber texto visible, usa aria-label.",
 

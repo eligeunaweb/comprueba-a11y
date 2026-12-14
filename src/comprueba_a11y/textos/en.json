@@ -9,7 +9,7 @@
   "comprobacion.img-alt.explicacion": "Screen reader users will not know what the image shows; some screen readers read the file name instead.",
   "comprobacion.img-alt.correccion": "Add an alt attribute describing what the image conveys, or alt=\"\" if it is purely decorative.",
 
-  "comprobacion.campo-etiqueta.titulo": "The form field {campo} has no label.",
+  "comprobacion.campo-etiqueta.titulo": "The form field \"{campo}\" has no label.",
   "comprobacion.campo-etiqueta.explicacion": "The screen reader will announce the field without saying what information is requested, and clicking the text will not focus the field.",
   "comprobacion.campo-etiqueta.correccion": "Associate a <label for=\"id\"> with the field or wrap it in a <label>. If there can be no visible text, use aria-label.",
 
