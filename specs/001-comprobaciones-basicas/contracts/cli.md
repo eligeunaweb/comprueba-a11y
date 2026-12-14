@@ -45,6 +45,7 @@ recursiva.
       "columna": 5,
       "fragmento": "<img src=\"logo.png\">",
       "mensaje": "La imagen no tiene texto alternativo.",
+      "explicacion": "Quien usa un lector de pantalla no sabrá qué muestra la imagen; ...",
       "correccion": "Añade alt con lo que transmite la imagen, o alt=\"\" si es decorativa."
     }
   ],

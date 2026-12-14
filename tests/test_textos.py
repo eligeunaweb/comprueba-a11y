@@ -18,7 +18,7 @@ class TestTextos(unittest.TestCase):
         for idioma in textos.IDIOMAS:
             datos = cargar(idioma)
             for id_ in REGISTRO:
-                for parte in ("titulo", "explicacion", "correccion"):
+                for parte in ("titulo", "explicacion", "correccion", "resumen"):
                     with self.subTest(idioma=idioma, id=id_, parte=parte):
                         self.assertIn(f"comprobacion.{id_}.{parte}", datos)
 
