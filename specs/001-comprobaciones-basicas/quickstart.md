@@ -31,4 +31,4 @@ Resultado esperado: todas las pruebas pasan.
 5. **Errores** (casos límite):
    `comprueba-a11y no_existe.html` → mensaje claro, código 2.
    `comprueba-a11y carpeta_vacia/` → «No se ha revisado ningún archivo HTML», código 2.
-6. **Rendimiento** (SC-003): revisar `tests/fixtures/grande.html` (5.000 líneas) en menos de 2 s.
+6. **Rendimiento** (SC-003): `tests/test_real.py` genera una página de 5.000 líneas y comprueba que se revisa en menos de 2 s.

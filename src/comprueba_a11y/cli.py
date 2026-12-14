@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, informe_json, informe_texto
 from .comprobaciones import COMPROBACIONES, REGISTRO
-from .documento import ErrorLectura, analizar, leer_archivo
+from .documento import ErrorLectura, analizar, decodificar, leer_archivo
 from .modelo import Informe
 from .textos import IDIOMAS, t
 
@@ -63,7 +63,12 @@ def revisar(fuentes, comprobaciones, informe: Informe) -> None:
 
 
 def _leer_stdin() -> str:
-    html = sys.stdin.read()
+    # Se leen bytes y se decodifican como un archivo (UTF-8 o el charset declarado),
+    # sin depender de la codificación de la consola.
+    if hasattr(sys.stdin, "buffer"):
+        html = decodificar(sys.stdin.buffer.read())
+    else:
+        html = sys.stdin.read()
     if not html.strip():
         raise ErrorLectura("entrada_vacia")
     return html

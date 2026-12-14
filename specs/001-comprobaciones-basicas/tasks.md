@@ -23,9 +23,9 @@ pruebas antes del código y verlas fallar.
 
 **Purpose**: estructura del proyecto
 
-- [ ] T001 Crear la estructura `src/comprueba_a11y/`, `src/comprueba_a11y/comprobaciones/`, `src/comprueba_a11y/textos/` y `tests/fixtures/` según plan.md
-- [ ] T002 Crear `pyproject.toml` (Python ≥ 3.11, sin dependencias, script `comprueba-a11y = comprueba_a11y.cli:main`, licencia MIT) y `LICENSE`
-- [ ] T003 [P] Crear `.gitignore` de Python y `README.md` mínimo
+- [X] T001 Crear la estructura `src/comprueba_a11y/`, `src/comprueba_a11y/comprobaciones/`, `src/comprueba_a11y/textos/` y `tests/fixtures/` según plan.md
+- [X] T002 Crear `pyproject.toml` (Python ≥ 3.11, sin dependencias, script `comprueba-a11y = comprueba_a11y.cli:main`, licencia MIT) y `LICENSE`
+- [X] T003 [P] Crear `.gitignore` de Python y `README.md` mínimo
 
 ---
 
@@ -33,14 +33,14 @@ pruebas antes del código y verlas fallar.
 
 **Purpose**: lectura del HTML, modelo y textos, que necesitan todas las historias
 
-- [ ] T004 [P] Pruebas del árbol en `tests/test_documento.py`: líneas y columnas, elementos vacíos (`img`, `input`, `br`), etiquetas sin cerrar, atributos sin valor, índice `por_id` (data-model.md `Documento.por_id`, `Elemento.linea`, `Elemento.columna`)
-- [ ] T005 Implementar `src/comprueba_a11y/documento.py`: lectura UTF-8 con reintento por `<meta charset>` (research.md §6) y construcción del árbol con `html.parser` (research.md §1–2) hasta que T004 pase
-- [ ] T006 [P] Implementar `src/comprueba_a11y/modelo.py` con `Comprobacion` (`id` único, `criterios`, `gravedad`), `Aviso` (`fragmento` recortado a 120 caracteres) e `Informe` con su código de salida derivado (data-model.md `Informe`)
-- [ ] T007 [P] Pruebas de textos en `tests/test_textos.py`: `es.json` y `en.json` tienen exactamente las mismas claves; cada comprobación registrada tiene título, explicación y corrección; pedir una clave inexistente lanza un error en vez de devolver la clave (principio VII)
-- [ ] T008 Implementar `src/comprueba_a11y/textos.py` y los archivos `textos/es.json` y `textos/en.json` hasta que T007 pase
-- [ ] T009 [P] Pruebas del nombre accesible en `tests/test_documento.py` (aria-labelledby, aria-label, label for, label envolvente, texto, alt de imagen interna, title)
-- [ ] T010 Implementar `src/comprueba_a11y/nombre_accesible.py` (research.md §3) hasta que T009 pase
-- [ ] T011 Crear el registro de comprobaciones en `src/comprueba_a11y/comprobaciones/__init__.py`
+- [X] T004 [P] Pruebas del árbol en `tests/test_documento.py`: líneas y columnas, elementos vacíos (`img`, `input`, `br`), etiquetas sin cerrar, atributos sin valor, índice `por_id` (data-model.md `Documento.por_id`, `Elemento.linea`, `Elemento.columna`)
+- [X] T005 Implementar `src/comprueba_a11y/documento.py`: lectura UTF-8 con reintento por `<meta charset>` (research.md §6) y construcción del árbol con `html.parser` (research.md §1–2) hasta que T004 pase
+- [X] T006 [P] Implementar `src/comprueba_a11y/modelo.py` con `Comprobacion` (`id` único, `criterios`, `gravedad`), `Aviso` (`fragmento` recortado a 120 caracteres) e `Informe` con su código de salida derivado (data-model.md `Informe`)
+- [X] T007 [P] Pruebas de textos en `tests/test_textos.py`: `es.json` y `en.json` tienen exactamente las mismas claves; cada comprobación registrada tiene título, explicación y corrección; pedir una clave inexistente lanza un error en vez de devolver la clave (principio VII)
+- [X] T008 Implementar `src/comprueba_a11y/textos.py` y los archivos `textos/es.json` y `textos/en.json` hasta que T007 pase
+- [X] T009 [P] Pruebas del nombre accesible en `tests/test_documento.py` (aria-labelledby, aria-label, label for, label envolvente, texto, alt de imagen interna, title)
+- [X] T010 Implementar `src/comprueba_a11y/nombre_accesible.py` (research.md §3) hasta que T009 pase
+- [X] T011 Crear el registro de comprobaciones en `src/comprueba_a11y/comprobaciones/__init__.py`
 
 **Checkpoint**: el HTML se lee y se recorre; las comprobaciones ya se pueden escribir
 
@@ -56,22 +56,22 @@ pruebas antes del código y verlas fallar.
 
 > Escribir primero y comprobar que fallan
 
-- [ ] T012 [P] [US1] Pruebas de `img-alt` en `tests/test_imagenes.py`: `img` sin alt (fallo), `alt=""` (correcto), `role="presentation"` y `aria-hidden="true"` (correcto), `input type="image"` y `area` sin alt (fallo)
-- [ ] T013 [P] [US1] Pruebas de `campo-etiqueta` en `tests/test_campos.py`: campo sin etiqueta (fallo); `label for`, label envolvente, `aria-label`, `aria-labelledby`, `title` (correcto); `type="hidden"`, `submit`, `button`, `reset`, `image` (no aplica); `select` y `textarea` sin etiqueta (fallo)
-- [ ] T014 [P] [US1] Pruebas de `enlace-vacio` y `enlace-generico` en `tests/test_enlaces.py`: enlace sin texto ni nombre (fallo), enlace con imagen con alt (correcto), enlace con imagen sin alt (fallo), cada texto genérico de FR-005 en español e inglés sin distinguir mayúsculas ni espacios (advertencia), «Leer más sobre la devolución» (correcto), `<a>` sin `href` (no aplica)
-- [ ] T015 [P] [US1] Pruebas de `encabezado-salto` en `tests/test_encabezados.py`: h1→h2→h3 (correcto), h2→h4 (advertencia con desde/hasta), bajar de nivel h4→h2 (correcto), sin encabezados (correcto)
-- [ ] T016 [P] [US1] Pruebas de `html-lang` en `tests/test_idioma.py`: sin `lang` (fallo), `lang=""` (fallo), `lang="es"` y `lang="es-ES"` (correcto), `lang="español"` (fallo), fragmento sin `<html>` (no aplica)
-- [ ] T017 [P] [US1] Crear `tests/fixtures/con_fallos.html` (un fallo de cada tipo en líneas conocidas) y `tests/fixtures/correcta.html` (incluye todos los casos límite correctos de la especificación)
+- [X] T012 [P] [US1] Pruebas de `img-alt` en `tests/test_imagenes.py`: `img` sin alt (fallo), `alt=""` (correcto), `role="presentation"` y `aria-hidden="true"` (correcto), `input type="image"` y `area` sin alt (fallo)
+- [X] T013 [P] [US1] Pruebas de `campo-etiqueta` en `tests/test_campos.py`: campo sin etiqueta (fallo); `label for`, label envolvente, `aria-label`, `aria-labelledby`, `title` (correcto); `type="hidden"`, `submit`, `button`, `reset`, `image` (no aplica); `select` y `textarea` sin etiqueta (fallo)
+- [X] T014 [P] [US1] Pruebas de `enlace-vacio` y `enlace-generico` en `tests/test_enlaces.py`: enlace sin texto ni nombre (fallo), enlace con imagen con alt (correcto), enlace con imagen sin alt (fallo), cada texto genérico de FR-005 en español e inglés sin distinguir mayúsculas ni espacios (advertencia), «Leer más sobre la devolución» (correcto), `<a>` sin `href` (no aplica)
+- [X] T015 [P] [US1] Pruebas de `encabezado-salto` en `tests/test_encabezados.py`: h1→h2→h3 (correcto), h2→h4 (advertencia con desde/hasta), bajar de nivel h4→h2 (correcto), sin encabezados (correcto)
+- [X] T016 [P] [US1] Pruebas de `html-lang` en `tests/test_idioma.py`: sin `lang` (fallo), `lang=""` (fallo), `lang="es"` y `lang="es-ES"` (correcto), `lang="español"` (fallo), fragmento sin `<html>` (no aplica)
+- [X] T017 [P] [US1] Crear `tests/fixtures/con_fallos.html` (un fallo de cada tipo en líneas conocidas) y `tests/fixtures/correcta.html` (incluye todos los casos límite correctos de la especificación)
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/imagenes.py` hasta que T012 pase
-- [ ] T019 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/campos.py` hasta que T013 pase
-- [ ] T020 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/enlaces.py` hasta que T014 pase
-- [ ] T021 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/encabezados.py` hasta que T015 pase
-- [ ] T022 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/idioma.py` hasta que T016 pase
-- [ ] T023 [US1] Implementar `src/comprueba_a11y/informe_texto.py`: avisos por línea, recuento por tipo, mensaje de «sin fallos en las comprobaciones realizadas» y recordatorio final siempre (FR-012, FR-013)
-- [ ] T024 [US1] Pruebas de punta a punta de un archivo en `tests/test_cli.py` (códigos 0, 1 y 2 para archivo inexistente) y `src/comprueba_a11y/cli.py` + `__main__.py` con entrada de un archivo
+- [X] T018 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/imagenes.py` hasta que T012 pase
+- [X] T019 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/campos.py` hasta que T013 pase
+- [X] T020 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/enlaces.py` hasta que T014 pase
+- [X] T021 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/encabezados.py` hasta que T015 pase
+- [X] T022 [P] [US1] Implementar `src/comprueba_a11y/comprobaciones/idioma.py` hasta que T016 pase
+- [X] T023 [US1] Implementar `src/comprueba_a11y/informe_texto.py`: avisos por línea, recuento por tipo, mensaje de «sin fallos en las comprobaciones realizadas» y recordatorio final siempre (FR-012, FR-013)
+- [X] T024 [US1] Pruebas de punta a punta de un archivo en `tests/test_cli.py` (códigos 0, 1 y 2 para archivo inexistente) y `src/comprueba_a11y/cli.py` + `__main__.py` con entrada de un archivo
 
 **Checkpoint**: la historia 1 funciona sola (MVP)
 
@@ -83,9 +83,9 @@ pruebas antes del código y verlas fallar.
 
 **Independent Test**: `comprueba-a11y --formato json tests/fixtures/con_fallos.html` devuelve JSON válido según contracts/cli.md y sale con 1
 
-- [ ] T025 [P] [US2] Pruebas en `tests/test_cli.py`: el JSON se puede leer, tiene las claves del contrato, las claves no cambian con `--idioma en`, recuento correcto
-- [ ] T026 [US2] Implementar `src/comprueba_a11y/informe_json.py` y la opción `--formato` en `cli.py` hasta que T025 pase
-- [ ] T027 [US2] Entrada estándar (`-`) en `cli.py` con su prueba; entrada vacía → código 2
+- [X] T025 [P] [US2] Pruebas en `tests/test_cli.py`: el JSON se puede leer, tiene las claves del contrato, las claves no cambian con `--idioma en`, recuento correcto
+- [X] T026 [US2] Implementar `src/comprueba_a11y/informe_json.py` y la opción `--formato` en `cli.py` hasta que T025 pase
+- [X] T027 [US2] Entrada estándar (`-`) en `cli.py` con su prueba; entrada vacía → código 2
 
 **Checkpoint**: historias 1 y 2 funcionan por separado
 
@@ -97,8 +97,8 @@ pruebas antes del código y verlas fallar.
 
 **Independent Test**: `comprueba-a11y --idioma en tests/fixtures` revisa todos los archivos, agrupa por archivo y todo sale en inglés
 
-- [ ] T028 [P] [US3] Pruebas en `tests/test_cli.py`: carpeta con subcarpetas (`.html` y `.htm`), carpeta sin HTML → código 2, `--idioma en` sin ninguna clave visible, `--desactivar img-alt`, id desconocido → código 2, `--listar`
-- [ ] T029 [US3] Implementar recorrido de carpetas, `--idioma`, `--desactivar` y `--listar` en `cli.py` hasta que T028 pase
+- [X] T028 [P] [US3] Pruebas en `tests/test_cli.py`: carpeta con subcarpetas (`.html` y `.htm`), carpeta sin HTML → código 2, `--idioma en` sin ninguna clave visible, `--desactivar img-alt`, id desconocido → código 2, `--listar`
+- [X] T029 [US3] Implementar recorrido de carpetas, `--idioma`, `--desactivar` y `--listar` en `cli.py` hasta que T028 pase
 
 **Checkpoint**: las tres historias funcionan
 
@@ -106,10 +106,10 @@ pruebas antes del código y verlas fallar.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T030 [P] Guardar al menos una página real en `tests/fixtures/real/` y revisarla (flujo de trabajo de la constitución); anotar en el README los avisos y si son correctos
-- [ ] T031 [P] Generar `tests/fixtures/grande.html` (5.000 líneas) y una prueba de rendimiento < 2 s (SC-003)
-- [ ] T032 [P] README completo en español: qué hace, qué no hace (sin JavaScript, sin contraste, sin URL), instalación, uso, códigos de salida, cómo se construyó con Spec Kit
-- [ ] T033 Ejecutar todas las validaciones de quickstart.md y marcar las tareas completadas
+- [X] T030 [P] Guardar al menos una página real en `tests/fixtures/real/` y revisarla (flujo de trabajo de la constitución); anotar en el README los avisos y si son correctos
+- [X] T031 [P] Generar `tests/fixtures/grande.html` (5.000 líneas) y una prueba de rendimiento < 2 s (SC-003)
+- [X] T032 [P] README completo en español: qué hace, qué no hace (sin JavaScript, sin contraste, sin URL), instalación, uso, códigos de salida, cómo se construyó con Spec Kit
+- [X] T033 Ejecutar todas las validaciones de quickstart.md y marcar las tareas completadas
 
 ---
 
