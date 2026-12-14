@@ -104,6 +104,20 @@ class TestJson(unittest.TestCase):
         self.assertEqual(codigo, 1)
         self.assertEqual(datos["archivos_revisados"], ["<stdin>"])
 
+    def test_entrada_estandar_en_utf8_aunque_el_sistema_use_otra_codificacion(self):
+        # En Windows, sys.stdin usa la codificación antigua (cp1252) aunque lleguen bytes UTF-8.
+        bytes_utf8 = "<html lang='es'><a href='/x'>aquí</a></html>".encode("utf-8")
+        stdin_original = sys.stdin
+        sys.stdin = io.TextIOWrapper(io.BytesIO(bytes_utf8), encoding="cp1252")
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as salida:
+                codigo = main(["--formato", "json", "-"])
+        finally:
+            sys.stdin = stdin_original
+        datos = json.loads(salida.getvalue())
+        self.assertEqual(codigo, 1)
+        self.assertEqual(datos["avisos"][0]["mensaje"], "El texto del enlace «aquí» no indica adónde lleva.")
+
     def test_entrada_estandar_vacia(self):
         self.assertEqual(ejecutar("-", entrada="  \n")[0], 2)
 
