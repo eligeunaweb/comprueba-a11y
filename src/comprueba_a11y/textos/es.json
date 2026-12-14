@@ -1,0 +1,48 @@
+{
+  "wcag.1.1.1": "Contenido no textual",
+  "wcag.1.3.1": "Información y relaciones",
+  "wcag.2.4.4": "Propósito de los enlaces (en contexto)",
+  "wcag.3.1.1": "Idioma de la página",
+  "wcag.4.1.2": "Nombre, función, valor",
+
+  "comprobacion.img-alt.titulo": "La imagen no tiene texto alternativo.",
+  "comprobacion.img-alt.explicacion": "Quien usa un lector de pantalla no sabrá qué muestra la imagen; algunos lectores leen en su lugar el nombre del archivo.",
+  "comprobacion.img-alt.correccion": "Añade un atributo alt que diga lo que transmite la imagen, o alt=\"\" si es solo decorativa.",
+
+  "comprobacion.campo-etiqueta.titulo": "El campo de formulario {campo} no tiene etiqueta.",
+  "comprobacion.campo-etiqueta.explicacion": "El lector de pantalla anunciará el campo sin decir qué dato se pide, y al pulsar sobre el texto no se activará el campo.",
+  "comprobacion.campo-etiqueta.correccion": "Asocia una <label for=\"id\"> al campo o envuélvelo en una <label>. Si no puede haber texto visible, usa aria-label.",
+
+  "comprobacion.enlace-vacio.titulo": "El enlace no tiene texto ni nombre accesible.",
+  "comprobacion.enlace-vacio.explicacion": "El lector de pantalla solo dirá «enlace» o leerá la dirección, sin indicar adónde lleva.",
+  "comprobacion.enlace-vacio.correccion": "Pon texto dentro del enlace; si solo contiene una imagen o un icono, dale un alt o un aria-label que diga el destino.",
+
+  "comprobacion.enlace-generico.titulo": "El texto del enlace «{texto}» no indica adónde lleva.",
+  "comprobacion.enlace-generico.explicacion": "Quien recorre la lista de enlaces con un lector de pantalla oye «{texto}» sin contexto. Revisa si el texto que lo rodea basta para entenderlo.",
+  "comprobacion.enlace-generico.correccion": "Usa un texto que describa el destino, por ejemplo «Leer más sobre la política de devoluciones».",
+
+  "comprobacion.encabezado-salto.titulo": "El encabezado salta de h{desde} a h{hasta}.",
+  "comprobacion.encabezado-salto.explicacion": "Quien navega por encabezados puede pensar que se ha perdido una sección. Los niveles deben reflejar la estructura del contenido.",
+  "comprobacion.encabezado-salto.correccion": "Usa h{siguiente} en lugar de h{hasta} o revisa la estructura de secciones. Para cambiar el tamaño del texto, usa CSS.",
+
+  "comprobacion.html-lang.titulo": "La página no declara su idioma o el valor no es válido.",
+  "comprobacion.html-lang.explicacion": "El lector de pantalla leerá el texto con la voz y la pronunciación de su idioma por defecto, y puede resultar incomprensible.",
+  "comprobacion.html-lang.correccion": "Añade lang al elemento html con el código del idioma, por ejemplo <html lang=\"es\">.",
+
+  "ui.error": "error",
+  "ui.advertencia": "advertencia",
+  "ui.criterio": "WCAG {numero} {nombre} (nivel {nivel})",
+  "ui.como_corregir": "Cómo corregirlo: {correccion}",
+  "ui.resumen": "Resumen: {total} avisos en {archivos} archivos revisados.",
+  "ui.sin_fallos": "No se han encontrado fallos en las comprobaciones realizadas ({archivos} archivos revisados).",
+  "ui.aviso_legal": "Esta revisión automática no sustituye una revisión manual ni las pruebas con lectores de pantalla.",
+  "ui.ninguno_revisado": "No se ha revisado ningún archivo HTML.",
+  "ui.id_desconocido": "Comprobación desconocida: {id}. Usa --listar para ver las disponibles.",
+  "ui.sin_rutas": "Indica al menos un archivo, una carpeta o - para leer de la entrada estándar.",
+  "ui.no_leido": "No se ha podido revisar {archivo}: {motivo}",
+
+  "error.no_existe": "el archivo o la carpeta no existe.",
+  "error.no_legible": "no se puede leer el archivo.",
+  "error.codificacion": "no se ha podido determinar la codificación del texto.",
+  "error.entrada_vacia": "la entrada está vacía."
+}
